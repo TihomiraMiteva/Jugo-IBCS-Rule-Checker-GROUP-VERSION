@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.runtime/
+.runtime-packages/
+.env
+.env.*
+!.env.example
+.training/
+runs/
+work/
+data/dataset_rule_a/
+*.zip
+*.log

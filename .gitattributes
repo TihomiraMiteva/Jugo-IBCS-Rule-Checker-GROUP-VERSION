@@ -1,0 +1,7 @@
+* text=auto
+*.pt binary
+*.joblib binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary

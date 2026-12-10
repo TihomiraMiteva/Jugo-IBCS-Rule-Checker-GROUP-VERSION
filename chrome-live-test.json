@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-17",
+  "browser": "Google Chrome desktop",
+  "extension_version": "0.3.0",
+  "extension_installed": true,
+  "page": "https://plotly.com/javascript/bar-charts/#bar-chart-with-direct-labels",
+  "chart": "January 2013 Sales Report, Product A/B/C with direct labels and gridlines",
+  "scan": "Explicit Allow & scan this page button in the actual Chrome toolbar popup",
+  "backend": "Local FastAPI, ready",
+  "threshold": 0.30,
+  "observed_popup_result": {
+    "status": "Analysis complete",
+    "objects": 0,
+    "ocr_regions": 32,
+    "potential_violations": 0,
+    "message": "No potential violations detected. This does not prove compliance."
+  },
+  "assessment": "The installed extension captured the visible webpage and displayed the backend response in the same popup without an upload page. The model did not detect chart features on this public page; this is a detection limitation, not evidence of IBCS compliance."
+}

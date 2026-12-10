@@ -1,0 +1,32 @@
+{
+  "active_weights": "detector.pt",
+  "original_weights": "roboflow-baseline.pt",
+  "lineage": "Roboflow YOLO26 Nano trained on workspace dataset v1, followed by two local synthetic-chart adaptation stages",
+  "synthetic_examples": 80,
+  "synthetic_train": 64,
+  "synthetic_validation": 16,
+  "generator": "train_demo.py",
+  "first_adaptation": {
+    "epochs_completed": 21,
+    "batch": 8,
+    "nominal_batch": 64,
+    "resolution": 384
+  },
+  "final_adaptation": {
+    "epochs_completed": 26,
+    "batch": 8,
+    "nominal_batch": 8,
+    "resolution": 384,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001
+  },
+  "synthetic_validation_reported": {
+    "mAP50": 0.865,
+    "mAP50_95": 0.646,
+    "precision": 0.476,
+    "recall": 1.0
+  },
+  "important": "These are synthetic validation metrics from closely related generated charts. They are NOT real-dashboard accuracy. Original Roboflow validation metrics remain in training-report.json.",
+  "qualitative_checks": "At confidence 0.30, demo-chart.png produced one SI 1.2 finding and clean-chart.png produced zero findings. This is a same-family qualitative check, not real-dashboard validation.",
+  "workspace_changes": "No original annotations were modified. Synthetic examples were not uploaded to Roboflow."
+}

@@ -1,0 +1,56 @@
+{
+  "project": "tihomiras-workspace/ibcs-rule-checker",
+  "dataset_version": 1,
+  "model_name": "ibcs-rule-checker-1-yolo26n-t1",
+  "model_id": "1316298a4555aee15fc7",
+  "training_id": "b128f69220540be61306",
+  "architecture": "YOLO26 Nano",
+  "source_images": 849,
+  "split": {
+    "train": 544,
+    "validation": 198,
+    "test": 107
+  },
+  "epochs_requested": 60,
+  "patience": 15,
+  "resolution": 640,
+  "resize": "Fit within",
+  "augmentation": "None",
+  "roboflow_training_credits": 0.19,
+  "credit_cap": 0.2,
+  "exported_weight_classes": [
+    "3d_effect",
+    "colored_background",
+    "data_labels",
+    "frame",
+    "gridlines",
+    "value_axis"
+  ],
+  "workspace_annotation_counts": {
+    "3d_effect": 58,
+    "colored_background": 73,
+    "data_labels": 82,
+    "frame": 65,
+    "gridlines": 73,
+    "shadow": 0,
+    "value_axis": 71
+  },
+  "roboflow_validation_mAP50": {
+    "all": 0.18,
+    "colored_background": 0.31,
+    "frame": 0.32,
+    "gridlines": 0.07,
+    "value_axis": 0.0
+  },
+  "metrics_caveat": "Copied from Roboflow provider-reported validation AP panel. Not all classes appeared. No test-set score claimed here. Split leakage between related synthetic images has not been audited.",
+  "font_model": "Synthetic-font classifier trained separately; low held-out synthetic performance, disabled by default.",
+  "model_url": "https://app.roboflow.com/tihomiras-workspace/ibcs-rule-checker/models/tihomiras-workspace/ibcs-rule-checker-1-yolo26n-t1",
+  "license_reported_by_provider": "AGPL-3.0",
+  "date": "2026-11-16",
+  "roboflow_validation_summary": {
+    "mAP50": 0.177,
+    "precision": 0.12,
+    "recall": 0.286,
+    "F1": 0.161
+  }
+}

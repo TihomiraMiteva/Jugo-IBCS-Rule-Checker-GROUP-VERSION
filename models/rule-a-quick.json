@@ -1,0 +1,29 @@
+{
+  "active_weights": "rule-a-quick.pt",
+  "date": "2026-11-17",
+  "classes": ["colored_background", "gridlines", "frame"],
+  "source": "Existing locally generated dataset_rule_a images and bounding-box labels; no Roboflow credit expenditure",
+  "parent_weights": "detector.pt",
+  "training_images": 192,
+  "validation_images": 64,
+  "test_images": 64,
+  "split_method": "SHA256(pair_id) bucket modulo 10: buckets 0-7 train, 8 validation, 9 test. Seed 1726 selects 48 compliant + 144 non-compliant training examples and 16 + 48 each for validation/test. Related pair IDs never cross splits.",
+  "epochs": 10,
+  "resolution": 512,
+  "training_seconds": 257,
+  "validation_mAP50": 0.95087,
+  "validation_mAP50_95": 0.8878,
+  "held_out_test_at_confidence_0_30_and_iou_0_50": {
+    "true_positives": 44,
+    "false_positives": 7,
+    "false_negatives": 4,
+    "precision": 0.863,
+    "recall": 0.917,
+    "previous_deployed_model_true_positives_on_same_test": 3,
+    "previous_deployed_model_recall": 0.062,
+    "clean_test_images": 16,
+    "clean_test_images_with_false_detections": 2
+  },
+  "limitations": "Small generated-data sample; not real-world accuracy. Test images were excluded from this fine-tuning run; overlap with ancestor Roboflow training images was not audited. The saved Plotly webpage still produced no detections at confidence 0.30. Three-class scope excludes 3D, shadows, value-axis and YOLO data-label detection. OCR still supplies text context. Gridline findings require contextual evidence in the rule engine.",
+  "details": "../quick-model-evaluation.json"
+}

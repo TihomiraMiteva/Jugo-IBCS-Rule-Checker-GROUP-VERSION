@@ -1,0 +1,88 @@
+[
+  {
+    "weights": "roboflow-baseline.pt",
+    "classes": {
+      "0": "3d_effect",
+      "1": "colored_background",
+      "2": "data_labels",
+      "3": "frame",
+      "4": "gridlines",
+      "5": "value_axis"
+    },
+    "training_resolution": 640,
+    "checks": [
+      {
+        "image": "demo-chart.png",
+        "predictions": []
+      },
+      {
+        "image": "public-chart-test-page.png",
+        "predictions": []
+      }
+    ]
+  },
+  {
+    "weights": "detector.pt",
+    "classes": {
+      "0": "3d_effect",
+      "1": "colored_background",
+      "2": "data_labels",
+      "3": "frame",
+      "4": "gridlines",
+      "5": "value_axis"
+    },
+    "training_resolution": 384,
+    "checks": [
+      {
+        "image": "demo-chart.png",
+        "predictions": [
+          {
+            "class": "colored_background",
+            "confidence": 0.5452
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.3099
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.2679
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.231
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.2073
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.1066
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.0601
+          }
+        ]
+      },
+      {
+        "image": "public-chart-test-page.png",
+        "predictions": [
+          {
+            "class": "data_labels",
+            "confidence": 0.0749
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.0739
+          },
+          {
+            "class": "data_labels",
+            "confidence": 0.0663
+          }
+        ]
+      }
+    ]
+  }
+]

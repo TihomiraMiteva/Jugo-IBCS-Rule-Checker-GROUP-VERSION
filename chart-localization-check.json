@@ -1,0 +1,136 @@
+[
+  {
+    "image": "roboflow-page-before-cropping.png",
+    "result": {
+      "width": 1039,
+      "height": 794,
+      "findings": [
+        {
+          "id": 1,
+          "class": "gridlines",
+          "rule": "SI 3.1",
+          "title": "Review gridlines",
+          "message": "Direct data labels were also detected nearby. Consider removing redundant gridlines or the value axis only if the chart remains readable. Keep reference lines when many series, many points, or small multiples need them.",
+          "evidence": "OCR found 6 numeric regions across the plot interior, suggesting direct labels. This context is inferred and needs review.",
+          "box": [
+            455.5373229980469,
+            370.9944610595703,
+            340.6304626464844,
+            188.07701110839844
+          ],
+          "confidence": 0.479,
+          "review_required": true,
+          "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%203.1%20Replace%20grid%20lines%20and%20value%20axes%20with%20data%20labels"
+        }
+      ],
+      "detections": [
+        {
+          "class": "gridlines",
+          "confidence": 0.47889673709869385,
+          "box": [
+            455.5373229980469,
+            370.9944610595703,
+            340.6304626464844,
+            188.07701110839844
+          ],
+          "source": "chart_crop",
+          "chart_region": [
+            387,
+            301,
+            436,
+            309
+          ]
+        }
+      ],
+      "text_regions": 73,
+      "chart_regions": [
+        {
+          "box": [
+            387,
+            301,
+            436,
+            309
+          ],
+          "source": "panel"
+        }
+      ],
+      "analysis_scope": "chart_crops",
+      "mode": "local",
+      "model_id": "rule-a-quick.pt",
+      "warnings": [
+        "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Shadow detection is unsupported: the source class had no annotations.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "1 potential issue to review"
+    },
+    "seconds": 7.06
+  },
+  {
+    "image": "public-chart-test-page.png",
+    "result": {
+      "width": 1039,
+      "height": 794,
+      "findings": [],
+      "detections": [],
+      "text_regions": 45,
+      "chart_regions": [
+        {
+          "box": [
+            283,
+            103,
+            756,
+            691
+          ],
+          "source": "panel"
+        },
+        {
+          "box": [
+            298,
+            376,
+            683,
+            179
+          ],
+          "source": "grid"
+        }
+      ],
+      "analysis_scope": "chart_crops",
+      "mode": "local",
+      "model_id": "rule-a-quick.pt",
+      "warnings": [
+        "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Shadow detection is unsupported: the source class had no annotations.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "No potential violations detected. This does not prove compliance."
+    },
+    "seconds": 1.76
+  },
+  {
+    "image": "ibcs-demo/clean-chart.png",
+    "result": {
+      "width": 900,
+      "height": 480,
+      "findings": [],
+      "detections": [],
+      "text_regions": 13,
+      "chart_regions": [],
+      "analysis_scope": "full_image_fallback",
+      "mode": "local",
+      "model_id": "rule-a-quick.pt",
+      "warnings": [
+        "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Shadow detection is unsupported: the source class had no annotations.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "No potential violations detected. This does not prove compliance."
+    },
+    "seconds": 0.82
+  }
+]

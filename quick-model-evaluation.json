@@ -1,0 +1,111 @@
+{
+  "test_design": "64 existing generated images: 16 compliant, 48 non-compliant. Train/validation/test grouped by pair_id for this fine-tuning run. All models tested at confidence 0.30 and IoU >= 0.50. Test images excluded from this fine-tuning run and epoch selection. Overlap with ancestor Roboflow training images was not audited. Not real-world accuracy.",
+  "results": [
+    {
+      "model": "previous_deployed",
+      "size": 384,
+      "images": 64,
+      "confidence": 0.3,
+      "matching_iou": 0.5,
+      "per_class": {
+        "colored_background": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.158
+        },
+        "gridlines": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "frame": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 17,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.062,
+      "clean_images": 16,
+      "clean_images_with_detections": 0,
+      "seconds": 6.4
+    },
+    {
+      "model": "previous_at_512",
+      "size": 512,
+      "images": 64,
+      "confidence": 0.3,
+      "matching_iou": 0.5,
+      "per_class": {
+        "colored_background": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 16,
+          "precision": 0.5,
+          "recall": 0.158
+        },
+        "gridlines": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "frame": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 17,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "precision": 0.5,
+      "recall": 0.062,
+      "clean_images": 16,
+      "clean_images_with_detections": 0,
+      "seconds": 2.7
+    },
+    {
+      "model": "candidate",
+      "size": 512,
+      "images": 64,
+      "confidence": 0.3,
+      "matching_iou": 0.5,
+      "per_class": {
+        "colored_background": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.947,
+          "recall": 0.947
+        },
+        "gridlines": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.692,
+          "recall": 0.75
+        },
+        "frame": {
+          "tp": 17,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.895,
+          "recall": 1.0
+        }
+      },
+      "precision": 0.863,
+      "recall": 0.917,
+      "clean_images": 16,
+      "clean_images_with_detections": 2,
+      "seconds": 2.8
+    }
+  ],
+  "public_webpage_predictions": []
+}

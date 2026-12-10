@@ -1,0 +1,227 @@
+{
+  "health": {
+    "detector_configured": true,
+    "mode": "local",
+    "model_id": "rule-a-quick.pt",
+    "ocr": "loads on first analysis",
+    "font_classifier": false,
+    "chart_localization": "automatic visual panels with OCR context; full-image fallback",
+    "unsupported_classes": [
+      "3d_effect",
+      "shadow",
+      "value_axis",
+      "data_labels"
+    ],
+    "note": "Focused Rule A pilot: backgrounds, gridlines and frames.",
+    "api": "FastAPI",
+    "version": "0.3.0"
+  },
+  "cases": [
+    {
+      "expected_annotation": "colored_background",
+      "image": "gen_000592_b.png",
+      "result": {
+        "width": 571,
+        "height": 396,
+        "findings": [
+          {
+            "id": 1,
+            "class": "colored_background",
+            "rule": "SI 1.2",
+            "title": "Colored background",
+            "message": "Use a plain background behind chart content and labels. Review whether this box is within a chart rather than the surrounding website.",
+            "evidence": "The detector located a filled or colored chart region.",
+            "box": [
+              59.93043899536133,
+              90.43251037597656,
+              476.1302299499512,
+              247.0704803466797
+            ],
+            "confidence": 0.524,
+            "review_required": true,
+            "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%201.2%20Avoid%20colored%20or%20filled%20backgrounds"
+          }
+        ],
+        "detections": [
+          {
+            "class": "colored_background",
+            "confidence": 0.5237788558006287,
+            "box": [
+              59.93043899536133,
+              90.43251037597656,
+              476.1302299499512,
+              247.0704803466797
+            ]
+          }
+        ],
+        "text_regions": 20,
+        "chart_regions": [],
+        "analysis_scope": "full_image_fallback",
+        "mode": "local",
+        "model_id": "rule-a-quick.pt",
+        "warnings": [
+          "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+          "Review every suggestion. This small baseline does not certify IBCS compliance.",
+          "Shadow detection is unsupported: the source class had no annotations.",
+          "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+          "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+        ],
+        "summary": "1 potential issue to review"
+      }
+    },
+    {
+      "expected_annotation": "gridlines",
+      "image": "gen_000235_b.png",
+      "result": {
+        "width": 617,
+        "height": 352,
+        "findings": [
+          {
+            "id": 1,
+            "class": "colored_background",
+            "rule": "SI 1.2",
+            "title": "Colored background",
+            "message": "Use a plain background behind chart content and labels. Review whether this box is within a chart rather than the surrounding website.",
+            "evidence": "The detector located a filled or colored chart region.",
+            "box": [
+              107.18994903564453,
+              81.04215240478516,
+              458.98632049560547,
+              207.6443099975586
+            ],
+            "confidence": 0.548,
+            "review_required": true,
+            "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%201.2%20Avoid%20colored%20or%20filled%20backgrounds"
+          },
+          {
+            "id": 2,
+            "class": "gridlines",
+            "rule": "SI 3.1",
+            "title": "Review gridlines",
+            "message": "Direct data labels were also detected nearby. Consider removing redundant gridlines or the value axis only if the chart remains readable. Keep reference lines when many series, many points, or small multiples need them.",
+            "evidence": "OCR found 6 numeric regions across the plot interior, suggesting direct labels. This context is inferred and needs review.",
+            "box": [
+              103.87593078613281,
+              79.34420013427734,
+              458.08494567871094,
+              208.54242706298828
+            ],
+            "confidence": 0.318,
+            "review_required": true,
+            "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%203.1%20Replace%20grid%20lines%20and%20value%20axes%20with%20data%20labels"
+          }
+        ],
+        "detections": [
+          {
+            "class": "colored_background",
+            "confidence": 0.5479868650436401,
+            "box": [
+              107.18994903564453,
+              81.04215240478516,
+              458.98632049560547,
+              207.6443099975586
+            ]
+          },
+          {
+            "class": "gridlines",
+            "confidence": 0.3178253173828125,
+            "box": [
+              103.87593078613281,
+              79.34420013427734,
+              458.08494567871094,
+              208.54242706298828
+            ]
+          }
+        ],
+        "text_regions": 28,
+        "chart_regions": [],
+        "analysis_scope": "full_image_fallback",
+        "mode": "local",
+        "model_id": "rule-a-quick.pt",
+        "warnings": [
+          "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+          "Review every suggestion. This small baseline does not certify IBCS compliance.",
+          "Shadow detection is unsupported: the source class had no annotations.",
+          "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+          "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+        ],
+        "summary": "2 potential issues to review"
+      }
+    },
+    {
+      "expected_annotation": "frame",
+      "image": "gen_000173_b.png",
+      "result": {
+        "width": 880,
+        "height": 525,
+        "findings": [
+          {
+            "id": 1,
+            "class": "frame",
+            "rule": "SI 2.1",
+            "title": "Decorative frame",
+            "message": "Remove this styling if it carries no information. A flat, simple chart makes values easier to compare.",
+            "evidence": "A visual styling element was detected; its purpose needs human review.",
+            "box": [
+              24.03506851196289,
+              5.938755512237549,
+              829.3786277770996,
+              519.0612444877625
+            ],
+            "confidence": 0.666,
+            "review_required": true,
+            "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%202.1%20Avoid%20borders%2C%20shades%2C%20and%20pseudo-3D"
+          }
+        ],
+        "detections": [
+          {
+            "class": "frame",
+            "confidence": 0.666091799736023,
+            "box": [
+              24.03506851196289,
+              5.938755512237549,
+              829.3786277770996,
+              519.0612444877625
+            ]
+          }
+        ],
+        "text_regions": 20,
+        "chart_regions": [],
+        "analysis_scope": "full_image_fallback",
+        "mode": "local",
+        "model_id": "rule-a-quick.pt",
+        "warnings": [
+          "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+          "Review every suggestion. This small baseline does not certify IBCS compliance.",
+          "Shadow detection is unsupported: the source class had no annotations.",
+          "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+          "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+        ],
+        "summary": "1 potential issue to review"
+      }
+    },
+    {
+      "expected_annotation": "compliant",
+      "image": "gen_000203_a.png",
+      "result": {
+        "width": 1039,
+        "height": 791,
+        "findings": [],
+        "detections": [],
+        "text_regions": 12,
+        "chart_regions": [],
+        "analysis_scope": "full_image_fallback",
+        "mode": "local",
+        "model_id": "rule-a-quick.pt",
+        "warnings": [
+          "Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.",
+          "Review every suggestion. This small baseline does not certify IBCS compliance.",
+          "Shadow detection is unsupported: the source class had no annotations.",
+          "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+          "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+        ],
+        "summary": "No chart features detected. Unable to assess compliance from this scan."
+      }
+    }
+  ]
+}

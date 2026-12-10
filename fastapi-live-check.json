@@ -1,0 +1,85 @@
+{
+  "width": 900,
+  "height": 480,
+  "findings": [
+    {
+      "id": 1,
+      "class": "colored_background",
+      "rule": "SI 1.2",
+      "title": "Colored background",
+      "message": "Use a plain background behind chart content and labels. Review whether this box is within a chart rather than the surrounding website.",
+      "evidence": "The detector located a filled or colored chart region.",
+      "box": [
+        58.046722412109375,
+        76.77124786376953,
+        798.7370910644531,
+        348.64330291748047
+      ],
+      "confidence": 0.336,
+      "review_required": true,
+      "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%201.2%20Avoid%20colored%20or%20filled%20backgrounds"
+    }
+  ],
+  "detections": [
+    {
+      "class": "data_labels",
+      "confidence": 0.5689907670021057,
+      "box": [
+        340.3962707519531,
+        152.6114959716797,
+        23.578277587890625,
+        15.966644287109375
+      ]
+    },
+    {
+      "class": "data_labels",
+      "confidence": 0.5427058935165405,
+      "box": [
+        690.1429443359375,
+        107.91165924072266,
+        24.04217529296875,
+        15.144607543945312
+      ]
+    },
+    {
+      "class": "data_labels",
+      "confidence": 0.44822922348976135,
+      "box": [
+        512.965576171875,
+        168.5689239501953,
+        25.44903564453125,
+        17.21173095703125
+      ]
+    },
+    {
+      "class": "data_labels",
+      "confidence": 0.4221036732196808,
+      "box": [
+        165.048828125,
+        198.04293823242188,
+        25.111557006835938,
+        15.0445556640625
+      ]
+    },
+    {
+      "class": "colored_background",
+      "confidence": 0.33564507961273193,
+      "box": [
+        58.046722412109375,
+        76.77124786376953,
+        798.7370910644531,
+        348.64330291748047
+      ]
+    }
+  ],
+  "text_regions": 13,
+  "mode": "local",
+  "model_id": "detector.pt",
+  "warnings": [
+    "Demo-adapted detector: fine-tuned on synthetic charts. Real-dashboard performance is not established.",
+    "Review every suggestion. This small baseline does not certify IBCS compliance.",
+    "Shadow detection is unsupported: the source class had no annotations.",
+    "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+  ],
+  "summary": "1 potential issue to review"
+}

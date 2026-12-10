@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-17",
+  "browser": "Google Chrome desktop",
+  "interface": "Installed Chrome extension toolbar popup v0.3.0",
+  "image_name": "gen_001499_b.png",
+  "page_type": "Roboflow annotation canvas",
+  "action": "Fresh Allow & scan this page capture after deploying automatic chart localization",
+  "backend_model": "rule-a-quick.pt",
+  "threshold": 0.30,
+  "observed_popup": {
+    "objects": 1,
+    "ocr_regions": 52,
+    "potential_issues": 1,
+    "rule": "SI 3.1",
+    "title": "Review gridlines",
+    "displayed_detection_score": "51%",
+    "context": "OCR found six numeric regions across the plot interior, suggesting direct labels",
+    "official_rule_link_visible": true
+  },
+  "proof": "../chrome-chart-cropping-result.png",
+  "validation": "26 regression tests passed; background, frame, gridline and clean sample API checks also passed",
+  "limitations": "Human review required. This single browser test is not a new model accuracy score. Automatic crops may miss seamless charts or charts with unreadable numbers. Saved Plotly screenshot remains a known miss."
+}
