@@ -1,5 +1,7 @@
 # Jugo-IBCS-Rule-Checker (GROUP VERSION)
 
+**Latest model:** [Roboflow v4 local training and evaluation](MODEL_UPDATE.md). The earlier three-class model descriptions and scores below record the previous demo. The active model is selected by `models/active-model.json`.
+
 Team development repository. Start with [the collaboration guide](CONTRIBUTING.md): use your `work/<name>` branch, open pull requests into `develop`, and promote stable versions to `main`. The owner will invite the group members separately.
 
 **Clear dashboards. Confident decisions.**

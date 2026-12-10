@@ -1,0 +1,192 @@
+{
+  "parent_weights": "rule-a-quick.pt",
+  "best_weights": "roboflow-v4.pt",
+  "classes": {
+    "0": "3d_effect",
+    "1": "colored_background",
+    "2": "data_labels",
+    "3": "frame",
+    "4": "gridlines",
+    "5": "shadow",
+    "6": "value_axis"
+  },
+  "epochs_completed": 10,
+  "requested_epochs": 10,
+  "resolution": 512,
+  "seconds": 9288,
+  "training_seconds": 9244.06,
+  "recovered_test_evaluation_seconds": 18,
+  "report_recovery": "Training and initial test evaluation completed; report serialization was corrected and the same best validation checkpoint was reevaluated without retraining.",
+  "test_metrics": {
+    "metrics/precision(B)": 0.7232752667397516,
+    "metrics/recall(B)": 0.5741708870353721,
+    "metrics/mAP50(B)": 0.6123057110870924,
+    "metrics/mAP50-95(B)": 0.4936392525385237,
+    "fitness": 0.4936392525385237
+  },
+  "test_per_class": [
+    {
+      "Class": "3d_effect",
+      "Images": 28,
+      "Instances": 51,
+      "Box-P": 0.71191,
+      "Box-R": 0.47059,
+      "Box-F1": 0.56663,
+      "mAP50": 0.55694,
+      "mAP75": 0.49572,
+      "mAP50-95": 0.45609
+    },
+    {
+      "Class": "colored_background",
+      "Images": 242,
+      "Instances": 246,
+      "Box-P": 0.96186,
+      "Box-R": 0.96748,
+      "Box-F1": 0.96466,
+      "mAP50": 0.96941,
+      "mAP75": 0.9592,
+      "mAP50-95": 0.91758
+    },
+    {
+      "Class": "data_labels",
+      "Images": 91,
+      "Instances": 587,
+      "Box-P": 0.28772,
+      "Box-R": 0.09634,
+      "Box-F1": 0.14435,
+      "mAP50": 0.19707,
+      "mAP75": 0.11934,
+      "mAP50-95": 0.11302
+    },
+    {
+      "Class": "frame",
+      "Images": 278,
+      "Instances": 296,
+      "Box-P": 0.96146,
+      "Box-R": 0.8427,
+      "Box-F1": 0.89817,
+      "mAP50": 0.94065,
+      "mAP75": 0.90797,
+      "mAP50-95": 0.84796
+    },
+    {
+      "Class": "gridlines",
+      "Images": 280,
+      "Instances": 510,
+      "Box-P": 0.79657,
+      "Box-R": 0.46275,
+      "Box-F1": 0.58541,
+      "mAP50": 0.40966,
+      "mAP75": 0.39017,
+      "mAP50-95": 0.34225
+    },
+    {
+      "Class": "shadow",
+      "Images": 28,
+      "Instances": 59,
+      "Box-P": 0.6143,
+      "Box-R": 0.20339,
+      "Box-F1": 0.3056,
+      "mAP50": 0.24197,
+      "mAP75": 0.21667,
+      "mAP50-95": 0.19781
+    },
+    {
+      "Class": "value_axis",
+      "Images": 283,
+      "Instances": 291,
+      "Box-P": 0.7291,
+      "Box-R": 0.97595,
+      "Box-F1": 0.83465,
+      "mAP50": 0.97043,
+      "mAP75": 0.65651,
+      "mAP50-95": 0.58077
+    }
+  ],
+  "dataset_audit": {
+    "source": {
+      "workspace": "tihomiras-workspace",
+      "project": "ibcs-rule-checker",
+      "version": 4,
+      "license": "CC BY 4.0",
+      "url": "https://universe.roboflow.com/tihomiras-workspace/ibcs-rule-checker/dataset/4"
+    },
+    "images": 10932,
+    "classes": [
+      "3d_effect",
+      "colored_background",
+      "data_labels",
+      "frame",
+      "gridlines",
+      "shadow",
+      "value_axis"
+    ],
+    "annotations": 21416,
+    "splits": {
+      "train": {
+        "images": 8752,
+        "negative_images": 3530,
+        "objects": {
+          "frame": 2387,
+          "colored_background": 2108,
+          "gridlines": 3668,
+          "data_labels": 5883,
+          "value_axis": 2386,
+          "3d_effect": 433,
+          "shadow": 463
+        }
+      },
+      "val": {
+        "images": 1067,
+        "negative_images": 428,
+        "objects": {
+          "gridlines": 407,
+          "value_axis": 261,
+          "colored_background": 275,
+          "frame": 299,
+          "shadow": 37,
+          "data_labels": 731,
+          "3d_effect": 38
+        }
+      },
+      "test": {
+        "images": 1113,
+        "negative_images": 462,
+        "objects": {
+          "frame": 296,
+          "gridlines": 510,
+          "value_axis": 291,
+          "colored_background": 246,
+          "data_labels": 587,
+          "3d_effect": 51,
+          "shadow": 59
+        }
+      }
+    },
+    "groups": 7533,
+    "unique_image_hashes": 10932,
+    "polygons_converted_to_boxes": 5,
+    "dropped_zero_area_annotations": [
+      {
+        "file": "train/labels/gen_003251_b_png_png.rf.7191036ecdd22151653f3511ea965f31.txt",
+        "annotation": "2 0 0.7239185750636132 0 0"
+      },
+      {
+        "file": "train/labels/gen_001990_b_png_png.rf.5b69beb4798fa57160a6818b4e021fba.txt",
+        "annotation": "2 0.769185360094451 0.841747572815534 0 0"
+      },
+      {
+        "file": "train/labels/gen_001497_x_png_png.rf.82a85df4da9b5107c5fd2ca36b9995c7.txt",
+        "annotation": "4 0.5417201540436457 0.3033175355450237 0.754813863928113 0"
+      },
+      {
+        "file": "train/labels/gen_002693_b_png_png.rf.f0a0fb5af83eb60eefbe177bd312b7cf.txt",
+        "annotation": "4 0.7917933130699089 0.8398305084745763 0.001519756838905775 0"
+      }
+    ],
+    "original_groups_crossing_splits": 1829,
+    "split_method": "SHA256(roboflow-v4:group) modulo 10: 0-7 train, 8 val, 9 test. Synthetic gen IDs, repeated source names and byte-identical images stay together.",
+    "limitations": "Related charts without recognizable source names or exact byte matches may still overlap. Ancestor model exposure to this dataset has not been audited; these are fine-tuning holdouts, not a fully independent benchmark.",
+    "duplicate_annotation_rows_removed": 8
+  }
+}

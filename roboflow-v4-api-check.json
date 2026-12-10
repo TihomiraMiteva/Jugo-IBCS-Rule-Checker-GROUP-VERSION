@@ -1,0 +1,213 @@
+{
+  "health": {
+    "detector_configured": true,
+    "mode": "local",
+    "model_id": "roboflow-v4.pt",
+    "ocr": "loads on first analysis",
+    "font_classifier": false,
+    "chart_localization": "automatic visual panels with OCR context; full-image fallback",
+    "unsupported_classes": [],
+    "trained_classes": [
+      "3d_effect",
+      "colored_background",
+      "data_labels",
+      "frame",
+      "gridlines",
+      "shadow",
+      "value_axis"
+    ],
+    "weak_classes": [
+      "data_labels",
+      "shadow"
+    ],
+    "note": "Fine-tuned locally on annotated Roboflow v4 data. Findings need review.",
+    "api": "FastAPI",
+    "version": "0.3.0"
+  },
+  "examples": [
+    {
+      "image": "gen_005824_x_png.rf.2dbfbe5ba2766c4557430f9775408da2.jpg",
+      "width": 1390,
+      "height": 861,
+      "findings": [
+        {
+          "id": 1,
+          "class": "frame",
+          "rule": "SI 2.1",
+          "title": "Decorative frame",
+          "message": "Remove this styling if it carries no information. A flat, simple chart makes values easier to compare.",
+          "evidence": "A visual styling element was detected; its purpose needs human review.",
+          "box": [
+            60.7636833190918,
+            33.21870040893555,
+            1268.2269172668457,
+            779.768482208252
+          ],
+          "confidence": 0.918,
+          "review_required": true,
+          "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%202.1%20Avoid%20borders%2C%20shades%2C%20and%20pseudo-3D"
+        }
+      ],
+      "detections": [
+        {
+          "class": "frame",
+          "confidence": 0.9177702069282532,
+          "box": [
+            60.7636833190918,
+            33.21870040893555,
+            1268.2269172668457,
+            779.768482208252
+          ]
+        }
+      ],
+      "text_regions": 14,
+      "chart_regions": [],
+      "analysis_scope": "full_image_fallback",
+      "mode": "local",
+      "model_id": "roboflow-v4.pt",
+      "warnings": [
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Fine-tuning holdouts contain generated charts. Related chart IDs were grouped, but ancestor model exposure and other near duplicates have not been fully audited. Accuracy on unseen real websites is not established. Low held-out recall at confidence 0.30: data_labels: 0/587 annotated objects found; shadow: 9/59 annotated objects found. OCR remains the fallback for direct-label context.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "1 potential issue to review"
+    },
+    {
+      "image": "gen_006393_b_png.rf.37b087aaed3e7e48141016175cc1f5e0.jpg",
+      "width": 521,
+      "height": 416,
+      "findings": [
+        {
+          "id": 1,
+          "class": "frame",
+          "rule": "SI 2.1",
+          "title": "Decorative frame",
+          "message": "Remove this styling if it carries no information. A flat, simple chart makes values easier to compare.",
+          "evidence": "A visual styling element was detected; its purpose needs human review.",
+          "box": [
+            21.2175350189209,
+            16.142229080200195,
+            478.4564456939697,
+            383.7586193084717
+          ],
+          "confidence": 0.942,
+          "review_required": true,
+          "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%202.1%20Avoid%20borders%2C%20shades%2C%20and%20pseudo-3D"
+        }
+      ],
+      "detections": [
+        {
+          "class": "frame",
+          "confidence": 0.9422305822372437,
+          "box": [
+            21.2175350189209,
+            16.142229080200195,
+            478.4564456939697,
+            383.7586193084717
+          ]
+        }
+      ],
+      "text_regions": 6,
+      "chart_regions": [],
+      "analysis_scope": "full_image_fallback",
+      "mode": "local",
+      "model_id": "roboflow-v4.pt",
+      "warnings": [
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Fine-tuning holdouts contain generated charts. Related chart IDs were grouped, but ancestor model exposure and other near duplicates have not been fully audited. Accuracy on unseen real websites is not established. Low held-out recall at confidence 0.30: data_labels: 0/587 annotated objects found; shadow: 9/59 annotated objects found. OCR remains the fallback for direct-label context.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "1 potential issue to review"
+    },
+    {
+      "image": "gen_003772_x_png.rf.0270df04b19415ce30775e58e37d81d1.jpg",
+      "width": 707,
+      "height": 434,
+      "findings": [],
+      "detections": [
+        {
+          "class": "gridlines",
+          "confidence": 0.7898952960968018,
+          "box": [
+            169.02996826171875,
+            101.85504150390625,
+            489.42193603515625,
+            280.0442199707031
+          ]
+        },
+        {
+          "class": "value_axis",
+          "confidence": 0.3684316575527191,
+          "box": [
+            162.8150634765625,
+            381.193115234375,
+            519.4481811523438,
+            20.43377685546875
+          ]
+        }
+      ],
+      "text_regions": 24,
+      "chart_regions": [],
+      "analysis_scope": "full_image_fallback",
+      "mode": "local",
+      "model_id": "roboflow-v4.pt",
+      "warnings": [
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Fine-tuning holdouts contain generated charts. Related chart IDs were grouped, but ancestor model exposure and other near duplicates have not been fully audited. Accuracy on unseen real websites is not established. Low held-out recall at confidence 0.30: data_labels: 0/587 annotated objects found; shadow: 9/59 annotated objects found. OCR remains the fallback for direct-label context.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "No potential violations detected. This does not prove compliance."
+    },
+    {
+      "image": "gen_004932_x_png_png.rf.2b932a2a9557f4d50344d7e1f5452c23.jpg",
+      "width": 1067,
+      "height": 645,
+      "findings": [
+        {
+          "id": 1,
+          "class": "colored_background",
+          "rule": "SI 1.2",
+          "title": "Colored background",
+          "message": "Use a plain background behind chart content and labels. Review whether this box is within a chart rather than the surrounding website.",
+          "evidence": "The detector located a filled or colored chart region.",
+          "box": [
+            22.760507583618164,
+            14.853170394897461,
+            1021.2311916351318,
+            607.212869644165
+          ],
+          "confidence": 0.936,
+          "review_required": true,
+          "rule_url": "https://www.ibcs.com/standards/page/3/#:~:text=SI%201.2%20Avoid%20colored%20or%20filled%20backgrounds"
+        }
+      ],
+      "detections": [
+        {
+          "class": "colored_background",
+          "confidence": 0.9361419677734375,
+          "box": [
+            22.760507583618164,
+            14.853170394897461,
+            1021.2311916351318,
+            607.212869644165
+          ]
+        }
+      ],
+      "text_regions": 16,
+      "chart_regions": [],
+      "analysis_scope": "full_image_fallback",
+      "mode": "local",
+      "model_id": "roboflow-v4.pt",
+      "warnings": [
+        "Review every suggestion. This small baseline does not certify IBCS compliance.",
+        "Fine-tuning holdouts contain generated charts. Related chart IDs were grouped, but ancestor model exposure and other near duplicates have not been fully audited. Accuracy on unseen real websites is not established. Low held-out recall at confidence 0.30: data_labels: 0/587 annotated objects found; shadow: 9/59 annotated objects found. OCR remains the fallback for direct-label context.",
+        "Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.",
+        "Font classification is disabled; SI 2.3 was not checked. The synthetic-font baseline needs more validation."
+      ],
+      "summary": "1 potential issue to review"
+    }
+  ]
+}

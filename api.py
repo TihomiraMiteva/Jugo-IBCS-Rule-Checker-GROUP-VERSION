@@ -1,5 +1,5 @@
 """FastAPI endpoint for the toolbar extension; image data stays in memory."""
-import base64, binascii, io, json
+import base64, binascii, io, json, threading
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, FileResponse, Response
@@ -12,6 +12,28 @@ ROOT=Path(__file__).resolve().parent
 MAX_BODY=16*1024*1024
 Image.MAX_IMAGE_PIXELS=24_000_000
 pipeline=Pipeline()
+_model_lock=threading.Lock()
+
+def model_signature():
+    try:
+        stat=(ROOT/'models'/'active-model.json').stat()
+        return (stat.st_mtime_ns,stat.st_size)
+    except OSError:
+        return None
+
+_model_signature=model_signature()
+
+def current_pipeline():
+    """Use newly registered weights on the next request; in-flight scans finish normally."""
+    global pipeline,_model_signature
+    signature=model_signature()
+    if signature!=_model_signature:
+        with _model_lock:
+            signature=model_signature()
+            if signature!=_model_signature:
+                pipeline=Pipeline()
+                _model_signature=signature
+    return pipeline
 app=FastAPI(title='IBCS Rule Checker API',version='0.3.0',docs_url=None,redoc_url=None)
 
 class AnalysisInput(BaseModel):
@@ -45,7 +67,7 @@ def index():
 
 @app.get('/health')
 def health():
-    return {**pipeline.health(),'api':'FastAPI','version':'0.3.0'}
+    return {**current_pipeline().health(),'api':'FastAPI','version':'0.3.0'}
 
 @app.post('/analyse')
 async def analyse(request:Request):
@@ -69,7 +91,7 @@ async def analyse(request:Request):
     except (ValueError,TypeError,binascii.Error,ValidationError,UnidentifiedImageError,Image.DecompressionBombError):
         return JSONResponse({'error':'Invalid image or settings. Use a PNG/JPEG/WebP under 24 megapixels.'},status_code=400)
     try:
-        return await run_in_threadpool(pipeline.run,image,payload.confidence,payload.complex_chart)
+        return await run_in_threadpool(current_pipeline().run,image,payload.confidence,payload.complex_chart)
     except Exception as exc:
         safe=str(exc) if isinstance(exc,RuntimeError) and str(exc).startswith(('No detector','Roboflow inference')) else 'Analysis failed. Check installed model and backend dependencies.'
         return JSONResponse({'error':safe},status_code=503)

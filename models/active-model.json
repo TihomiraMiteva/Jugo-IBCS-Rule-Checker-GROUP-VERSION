@@ -1,0 +1,25 @@
+{
+  "weights": "roboflow-v4.pt",
+  "classes": [
+    "3d_effect",
+    "colored_background",
+    "data_labels",
+    "frame",
+    "gridlines",
+    "shadow",
+    "value_axis"
+  ],
+  "weak_classes": [
+    "data_labels",
+    "shadow"
+  ],
+  "sha256": "773305edf2a1ecfc521f7a21237c0d7f59304a7515b184adfa25d65034378709",
+  "installed_at": "2026-12-10T23:18:50.710234+00:00",
+  "dataset_version": 4,
+  "resolution": 512,
+  "epochs": 10,
+  "note": "Fine-tuned locally on annotated Roboflow v4 data. Findings need review.",
+  "limitations": "Fine-tuning holdouts contain generated charts. Related chart IDs were grouped, but ancestor model exposure and other near duplicates have not been fully audited. Accuracy on unseen real websites is not established. Low held-out recall at confidence 0.30: data_labels: 0/587 annotated objects found; shadow: 9/59 annotated objects found. OCR remains the fallback for direct-label context.",
+  "training_report": "roboflow-v4-training.json",
+  "comparison_report": "roboflow-v4-comparison.json"
+}

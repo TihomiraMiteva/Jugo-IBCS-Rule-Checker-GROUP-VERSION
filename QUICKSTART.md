@@ -10,7 +10,13 @@
 
 No image upload, drag-and-drop workflow or checker webpage is needed. The API root is a service status response. Browser-internal/protected pages cannot be scanned, and only the visible viewport is captured.
 
-The default model is now `models/rule-a-quick.pt`, a focused detector for colored backgrounds, gridlines and frames. It was trained for 10 epochs on 192 images from your existing generated dataset. On 64 separate test images, it detected 44 of 48 annotated features (91.7% recall), versus 3 of 48 with the previous deployed model, at the same 30% threshold. Precision was 86.3%; 2 of 16 compliant test images had false detections. Related chart pairs were kept in the same split. These are generated-data results, not real-world accuracy. The saved Plotly webpage still produced zero detections.
+## Updated model
+
+The evaluated model is registered in `models/active-model.json` as `roboflow-v4.pt`. It was fine-tuned locally on the newly annotated Roboflow v4 data and covers all seven chart-element classes. See [the model update report](MODEL_UPDATE.md) for the actual training, comparison results, and limitations. The running backend notices a changed registration on the next health check or scan. Font checks remain disabled; gridline/axis suggestions still need direct-label context.
+
+## Earlier demo results
+
+The earlier `models/rule-a-quick.pt` pilot was a focused detector for colored backgrounds, gridlines and frames. It was trained for 10 epochs on 192 images from your existing generated dataset. On 64 separate test images, it detected 44 of 48 annotated features (91.7% recall), versus 3 of 48 with the previous deployed model, at the same 30% threshold. Precision was 86.3%; 2 of 16 compliant test images had false detections. Related chart pairs were kept in the same split. These are generated-data results, not real-world accuracy. The saved Plotly webpage still produced zero detections.
 
 The earlier models remain available. Set `IBCS_MODEL_PATH` to a specific model file to use one. The focused model excludes 3D, shadows, value-axis and YOLO data-label detection; OCR still supplies text context. Font checks remain disabled. Gridlines require contextual evidence before the rule engine returns a finding. Completed results are retained temporarily in the current browser session.
 

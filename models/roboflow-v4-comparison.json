@@ -1,0 +1,423 @@
+{
+  "shared_class_names": [
+    "colored_background",
+    "frame",
+    "gridlines"
+  ],
+  "results": [
+    {
+      "model": "previous",
+      "weights": "rule-a-quick.pt",
+      "images": 1113,
+      "confidence": 0.3,
+      "matching_iou": 0.5,
+      "overall": {
+        "tp": 598,
+        "fp": 140,
+        "fn": 1442,
+        "precision": 0.8102981029810298,
+        "recall": 0.2931372549019608,
+        "f1": 0.43052555795536357
+      },
+      "shared_classes": {
+        "tp": 598,
+        "fp": 140,
+        "fn": 454,
+        "precision": 0.8102981029810298,
+        "recall": 0.5684410646387833,
+        "f1": 0.6681564245810055
+      },
+      "per_class": {
+        "3d_effect": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "colored_background": {
+          "tp": 195,
+          "fp": 16,
+          "fn": 51,
+          "precision": 0.9241706161137441,
+          "recall": 0.7926829268292683,
+          "f1": 0.8533916849015317
+        },
+        "data_labels": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 587,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "frame": {
+          "tp": 227,
+          "fp": 22,
+          "fn": 69,
+          "precision": 0.9116465863453815,
+          "recall": 0.7668918918918919,
+          "f1": 0.8330275229357799
+        },
+        "gridlines": {
+          "tp": 176,
+          "fp": 102,
+          "fn": 334,
+          "precision": 0.6330935251798561,
+          "recall": 0.34509803921568627,
+          "f1": 0.4467005076142132
+        },
+        "shadow": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 59,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "value_axis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 291,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "negative_images": 462,
+      "negative_images_with_detections": 37,
+      "seconds": 29,
+      "samples": []
+    },
+    {
+      "model": "candidate",
+      "weights": "best.pt",
+      "images": 1113,
+      "confidence": 0.3,
+      "matching_iou": 0.5,
+      "overall": {
+        "tp": 1026,
+        "fp": 88,
+        "fn": 1014,
+        "precision": 0.9210053859964094,
+        "recall": 0.5029411764705882,
+        "f1": 0.6506024096385542
+      },
+      "shared_classes": {
+        "tp": 715,
+        "fp": 63,
+        "fn": 337,
+        "precision": 0.9190231362467867,
+        "recall": 0.6796577946768061,
+        "f1": 0.7814207650273224
+      },
+      "per_class": {
+        "3d_effect": {
+          "tp": 23,
+          "fp": 7,
+          "fn": 28,
+          "precision": 0.7666666666666667,
+          "recall": 0.45098039215686275,
+          "f1": 0.5679012345679012
+        },
+        "colored_background": {
+          "tp": 236,
+          "fp": 9,
+          "fn": 10,
+          "precision": 0.963265306122449,
+          "recall": 0.959349593495935,
+          "f1": 0.9613034623217923
+        },
+        "data_labels": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 587,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "frame": {
+          "tp": 247,
+          "fp": 6,
+          "fn": 49,
+          "precision": 0.9762845849802372,
+          "recall": 0.8344594594594594,
+          "f1": 0.8998178506375227
+        },
+        "gridlines": {
+          "tp": 232,
+          "fp": 48,
+          "fn": 278,
+          "precision": 0.8285714285714286,
+          "recall": 0.4549019607843137,
+          "f1": 0.5873417721518988
+        },
+        "shadow": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 50,
+          "precision": 0.9,
+          "recall": 0.15254237288135594,
+          "f1": 0.2608695652173913
+        },
+        "value_axis": {
+          "tp": 279,
+          "fp": 17,
+          "fn": 12,
+          "precision": 0.9425675675675675,
+          "recall": 0.9587628865979382,
+          "f1": 0.9505962521294719
+        }
+      },
+      "negative_images": 462,
+      "negative_images_with_detections": 1,
+      "seconds": 26,
+      "samples": [
+        {
+          "image": "gen_005824_x_png.rf.2dbfbe5ba2766c4557430f9775408da2.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                60.7636833190918,
+                33.21870040893555,
+                1328.9906005859375,
+                812.9871826171875
+              ],
+              "confidence": 0.9177702069282532
+            }
+          ]
+        },
+        {
+          "image": "gen_006393_b_png.rf.37b087aaed3e7e48141016175cc1f5e0.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                21.2175350189209,
+                16.142229080200195,
+                499.6739807128906,
+                399.9008483886719
+              ],
+              "confidence": 0.9422305822372437
+            }
+          ]
+        },
+        {
+          "image": "gen_003772_x_png.rf.0270df04b19415ce30775e58e37d81d1.jpg",
+          "predictions": [
+            {
+              "cls": "gridlines",
+              "box": [
+                169.02996826171875,
+                101.85504150390625,
+                658.451904296875,
+                381.8992614746094
+              ],
+              "confidence": 0.7898952960968018
+            },
+            {
+              "cls": "value_axis",
+              "box": [
+                162.8150634765625,
+                381.193115234375,
+                682.2632446289062,
+                401.62689208984375
+              ],
+              "confidence": 0.3684316575527191
+            }
+          ]
+        },
+        {
+          "image": "gen_004932_x_png_png.rf.2b932a2a9557f4d50344d7e1f5452c23.jpg",
+          "predictions": [
+            {
+              "cls": "colored_background",
+              "box": [
+                22.760507583618164,
+                14.853170394897461,
+                1043.99169921875,
+                622.0660400390625
+              ],
+              "confidence": 0.9361419677734375
+            }
+          ]
+        },
+        {
+          "image": "gen_003754_b_png.rf.9f2ba983a5b80e620886daae7fcf6785.jpg",
+          "predictions": [
+            {
+              "cls": "colored_background",
+              "box": [
+                37.87372970581055,
+                34.263999938964844,
+                1190.197265625,
+                1011.3397827148438
+              ],
+              "confidence": 0.9226410388946533
+            }
+          ]
+        },
+        {
+          "image": "gen_004359_b_png.rf.bf845bee203acf9996e9337c79e801c7.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                28.433557510375977,
+                16.84706687927246,
+                692.4191284179688,
+                471.7088928222656
+              ],
+              "confidence": 0.9366271495819092
+            }
+          ]
+        },
+        {
+          "image": "gen_003748_b_png.rf.6df31bd378d30fdf0113ad750e25df02.jpg",
+          "predictions": [
+            {
+              "cls": "colored_background",
+              "box": [
+                0.0,
+                0.0,
+                1091.09619140625,
+                885.0
+              ],
+              "confidence": 0.9526541829109192
+            }
+          ]
+        },
+        {
+          "image": "gen_001694_b_png.rf.beb9368b6dc2bf19e67710033f6547f7.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                18.540800094604492,
+                10.3798246383667,
+                1046.2880859375,
+                578.9840698242188
+              ],
+              "confidence": 0.9349702000617981
+            }
+          ]
+        },
+        {
+          "image": "gen_000615_b_png.rf.db712f263ef5f3fca434e0b402003736.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                22.5577449798584,
+                13.516060829162598,
+                523.859130859375,
+                368.8771667480469
+              ],
+              "confidence": 0.9427248239517212
+            }
+          ]
+        },
+        {
+          "image": "gen_003440_b_png.rf.f93116f2f0ceab388812a099f9782f5e.jpg",
+          "predictions": [
+            {
+              "cls": "colored_background",
+              "box": [
+                44.883880615234375,
+                29.534048080444336,
+                1344.5732421875,
+                897.2255249023438
+              ],
+              "confidence": 0.9397844672203064
+            }
+          ]
+        },
+        {
+          "image": "gen_001417_b_png_png.rf.83c4aa91f98184187a749708d252a20b.jpg",
+          "predictions": [
+            {
+              "cls": "gridlines",
+              "box": [
+                167.74220275878906,
+                223.50999450683594,
+                1137.8406982421875,
+                871.8612060546875
+              ],
+              "confidence": 0.7917318344116211
+            },
+            {
+              "cls": "value_axis",
+              "box": [
+                122.78718566894531,
+                217.32498168945312,
+                170.58116149902344,
+                877.6238403320312
+              ],
+              "confidence": 0.6091071367263794
+            }
+          ]
+        },
+        {
+          "image": "gen_000105_b_png.rf.ca94ef5fc59608d8b33cd122068ddec6.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                63.761627197265625,
+                36.92732238769531,
+                1188.4622802734375,
+                746.7523803710938
+              ],
+              "confidence": 0.7978196740150452
+            }
+          ]
+        },
+        {
+          "image": "gen_006022_b_png.rf.3c41ca47a359eeacf6f5a0d1f3e8fe7c.jpg",
+          "predictions": [
+            {
+              "cls": "frame",
+              "box": [
+                62.086002349853516,
+                31.829092025756836,
+                1302.2711181640625,
+                720.1840209960938
+              ],
+              "confidence": 0.9413321614265442
+            }
+          ]
+        },
+        {
+          "image": "gen_005539_b_png.rf.06adedbc80dd1123188a1437abc61dec.jpg",
+          "predictions": [
+            {
+              "cls": "gridlines",
+              "box": [
+                138.75100708007812,
+                147.83047485351562,
+                799.4010620117188,
+                514.9842529296875
+              ],
+              "confidence": 0.7881010174751282
+            },
+            {
+              "cls": "value_axis",
+              "box": [
+                101.82333374023438,
+                152.85980224609375,
+                138.42474365234375,
+                517.513671875
+              ],
+              "confidence": 0.6740661859512329
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitation": "Fine-tuning holdouts grouped by known chart identity. Ancestor weights may have seen some source images. These scores do not establish accuracy on unseen real websites.",
+  "candidate_sha256": "773305edf2a1ecfc521f7a21237c0d7f59304a7515b184adfa25d65034378709",
+  "test_data_sha256": "518865041f7702b1f0a83e1a52dd5e3ff0bb6b53a0b85aa49c9fd58cb103cf7e"
+}

@@ -1,6 +1,7 @@
 import os
 import io
 import re
+import json
 import threading
 from pathlib import Path
 import numpy as np
@@ -23,19 +24,39 @@ class Pipeline:
         self.model_id = os.getenv('ROBOFLOW_MODEL_ID', 'ibcs-rule-checker-1-yolo26n-t1')
         pilot = ROOT/'models'/'rule-a-quick.pt'
         default_weights = pilot if pilot.exists() else ROOT/'models'/'detector.pt'
+        self.model_metadata = {}
+        try:
+            metadata = json.loads((ROOT/'models'/'active-model.json').read_text(encoding='utf-8'))
+            filename = metadata.get('weights', '')
+            candidate = ROOT/'models'/filename
+            if filename and Path(filename).name == filename and candidate.is_file():
+                default_weights = candidate
+                self.model_metadata = metadata
+        except (OSError, ValueError, TypeError):
+            pass
         self.weights = Path(os.getenv('IBCS_MODEL_PATH', str(default_weights)))
+        if self.weights.resolve() != default_weights.resolve():
+            self.model_metadata = {}
         self.ocr_attempted = False
         self.font_enabled = os.getenv('IBCS_FONT_CHECKS', '0') == '1'
 
     def health(self):
+        unsupported = ['3d_effect','shadow','value_axis','data_labels'] if self.weights.name=='rule-a-quick.pt' and not self.hosted else ['shadow']
+        note = 'Focused Rule A pilot: backgrounds, gridlines and frames.' if self.weights.name=='rule-a-quick.pt' and not self.hosted else 'Student baseline. Findings need review.'
+        if self.model_metadata and not self.hosted:
+            all_classes = ['3d_effect','colored_background','data_labels','frame','gridlines','shadow','value_axis']
+            unsupported = [name for name in all_classes if name not in self.model_metadata.get('classes', [])]
+            note = self.model_metadata.get('note', note)
         return {'detector_configured':self.hosted or self.weights.exists(),
                 'mode':'roboflow-hosted' if self.hosted else 'local',
                 'model_id':self.model_id if self.hosted else self.weights.name,
                 'ocr':'ready' if self.ocr is not None else ('unavailable' if self.ocr_attempted else 'loads on first analysis'),
                 'font_classifier':self.font_enabled and (ROOT/'models'/'fonts.joblib').exists(),
                 'chart_localization':'automatic visual panels with OCR context; full-image fallback',
-                'unsupported_classes':['3d_effect','shadow','value_axis','data_labels'] if self.weights.name=='rule-a-quick.pt' and not self.hosted else ['shadow'],
-                'note':'Focused Rule A pilot: backgrounds, gridlines and frames.' if self.weights.name=='rule-a-quick.pt' and not self.hosted else 'Student baseline. Findings need review.'}
+                'unsupported_classes':unsupported,
+                'trained_classes':self.model_metadata.get('classes', []) if not self.hosted else [],
+                'weak_classes':self.model_metadata.get('weak_classes', []) if not self.hosted else [],
+                'note':note}
 
     def detect(self, image, confidence):
         if self.hosted:
@@ -130,8 +151,11 @@ class Pipeline:
             detections,regions=self.detect_chart_regions(image,texts,confidence)
             hints=self.check_fonts(image,texts)
         findings=evaluate(detections,texts,hints,confidence,complex_chart)
-        warnings=['Review every suggestion. This small baseline does not certify IBCS compliance.',
-                  'Shadow detection is unsupported: the source class had no annotations.']
+        warnings=['Review every suggestion. This small baseline does not certify IBCS compliance.']
+        if 'shadow' in self.health()['unsupported_classes']:
+            warnings.append('Shadow detection is unsupported by this model.')
+        if self.model_metadata and not self.hosted:
+            warnings.append(self.model_metadata.get('limitations', 'Fine-tuned on annotated charts; accuracy on unseen real websites is not established.'))
         warnings.append('Chart crops are located using visual panels and numeric-text context; charts without clear boundaries or readable numbers may be missed. Crop locations are not violation evidence.')
         if not self.hosted and self.weights.name=='rule-a-quick.pt':
             warnings.insert(0,'Focused three-class detector trained on a subset of your generated dataset: colored backgrounds, gridlines and frames. Real-website accuracy is not established. Data-label context uses OCR; 3D and value-axis detection are not included in this pilot.')
