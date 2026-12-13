@@ -1,3 +1,5 @@
+> Historical implementation notes from the earlier demo. See [the current model report](../../MODEL_UPDATE.md) for the active version.
+
 # IBCS Rule Checker — Group 2 demo
 
 Clear dashboards. Confident decisions.
